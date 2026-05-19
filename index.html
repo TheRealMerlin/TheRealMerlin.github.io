@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Damage Calculator</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+
+    <body>
+        <h1>Damage Calculator</h1>
+
+        <div class="grid">
+            <!-- Column 1 -->
+            <div>
+                <div class="container">
+                    <div class="title">Player Stats</div>
+                    <div class="container-row">
+                        <div>School Boost (%)</div>
+                        <div><input id="school_boost_per" type="number" class="num_input" min="0"></div>
+                    </div>
+                    <div class="container-row">
+                        <div>School Boost (+)</div>
+                        <div><input id="school_boost" type="number" class="num_input" min="0"></div>
+                    </div>
+                    <div class="container-row">
+                        <div>Pierce (%)</div>
+                        <div><input id="pierce_input" type="number" class="num_input" min="0"></div>
+                    </div>
+                </div>
+
+                <div class="container">
+                    <div class="title">Enemy Stats</div>
+                    <div class="container-row">
+                        <div>Critical Boost (x)</div>
+                        <div><input id="crit_boost" type="number" class="num_input" min="1"></div>
+                    </div>
+                    <div class="container-row">
+                        <div>Resistance (%)</div>
+                        <div><input id="enemy_res_input" type="number" class="num_input" min="0"></div>
+                    </div>
+                </div>
+
+                <div class="container">
+                    <div class="title">Auras</div>
+                    <div class="container-row">
+                        <div>Global Aura (%)</div>
+                        <div><input id="global_aura" type="number" class="num_input"></div>
+                    </div>
+                    <div class="container-row">
+                        <div>Personal Aura (%)</div>
+                        <div><input id="personal_aura" type="number" class="num_input"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Column 2 -->
+            <div>
+                <div class="container">
+                    <div class="title">Charms</div>
+                    <div class="container-row">
+                        <div><input id="charm_input" type="number" class="num_input"></div>
+                        <div class="remove_btns">
+                            <button id="blade_remove_all" class="rem_btn" onclick="rem_all(this.id)">Remove All Blades</button>
+                            <button id="debuff_remove_all" class="rem_btn" onclick="rem_all(this.id)">Remove All Debuffs</button>
+                        </div>
+                    </div>
+                    <div class="container-row">
+                        <div>
+                            <div class="title">Active Blades</div>
+                            <div id="blade_list" class="btn_list"></div>
+                        </div>
+                        <div>
+                            <div class="title">Active Debuffs</div>
+                            <div id="debuff_list" class="btn_list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="container">
+                    <div class="title">Wards</div>
+                    <div class="container-row">
+                        <div><input id="ward_input" type="number" class="num_input"></div>
+                        <div class="remove_btns">
+                            <button id="trap_remove_all" class="rem_btn" onclick="rem_all(this.id)">Remove All Traps</button>
+                            <button id="shield_remove_all" class="rem_btn" onclick="rem_all(this.id)">Remove All Shields</button>
+                        </div>
+                    </div>
+                    <div class="container-row">
+                        <div>
+                            <div class="title">Active Traps</div>
+                            <div id="trap_list" class="btn_list"></div>
+                        </div>
+                        <div>
+                            <div class="title">Active Shields</div>
+                            <div id="shield_list" class="btn_list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Column 3 -->
+            <div>
+                <div class="container">
+                    <div class="title">Damage</div>
+                    <div class="container-row">
+                        <div>Card Damage</div>
+                        <div><input id="damage" type="number" class="num_input" min="0"></div>
+                    </div>
+                    <div class="container-row">
+                        <div>Base Damage</div>
+                        <div><output id="base_damage"></output></div>
+                    </div>
+                    <div class="container-row">
+                        <div>Critical Damage</div>
+                        <div><output id="crit_damage"></output></div>
+                    </div>
+                </div>
+
+                <div class="container">
+                    <div class="title">Pierces</div>
+                    <div class="container-row">
+                        <div><input id="pierce_mod_input" type="number" class="num_input"></div>
+                        <div class="remove_btns">
+                            <button id="pierce_remove_all" class="rem_btn" onclick="rem_all(this.id)">Remove All Pierce</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="title">Active Pierce Mods</div>
+                        <div id="pierce_list" class="btn_list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="script.js"></script>
+    </body>
+</html>
