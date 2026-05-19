@@ -189,27 +189,27 @@ function del_buff() {
         // Remove value from blades and remove button
         var idx = blades.indexOf(this.value);
         blades.splice(idx, 1);
-        document.getElementById("blade_list").removeChild(blade_btns[idx]);
+        document.getElementById("blade_list").removeChild(this);
         blade_btns.splice(idx, 1);
     }else if(this.className == "debuff") {
         var idx = debuffs.indexOf(this.value);
         debuffs.splice(idx, 1);
-        document.getElementById("debuff_list").removeChild(debuff_btns[idx]);
+        document.getElementById("debuff_list").removeChild(this);
         debuff_btns.splice(idx, 1);
     }else if(this.className == "trap") {
         var idx = traps.indexOf(this.value);
         traps.splice(idx, 1);
-        document.getElementById("trap_list").removeChild(trap_btns[idx]);
+        document.getElementById("trap_list").removeChild(this);
         trap_btns.splice(idx, 1);
     }else if(this.className == "shield") {
         var idx = shields.indexOf(this.value);
         shields.splice(idx, 1);
-        document.getElementById("shield_list").removeChild(shield_btns[idx]);
+        document.getElementById("shield_list").removeChild(this);
         shield_btns.splice(idx, 1);
     }else if(this.className == "pierce") {
         var idx = pierces.indexOf(this.value);
         pierces.splice(idx, 1);
-        document.getElementById("pierce_list").removeChild(pierce_btns[idx]);
+        document.getElementById("pierce_list").removeChild(this);
         pierce_btns.splice(idx, 1);
     }
 
