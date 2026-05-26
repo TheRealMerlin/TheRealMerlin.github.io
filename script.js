@@ -34,11 +34,12 @@ function calc_damage() {
         1) Card Damage
         2) Gear %
         3) Gear +
-        4) Aura
+        4) Personal Aura
         5) Charms
-        6) Global
+        6) Global Aura
         7) Wards
-        8) Critical
+        8) Enemy Aura
+        9) Critical
     */
 
     // Get base school boost % and +
@@ -53,11 +54,9 @@ function calc_damage() {
         pierce += parseInt(pierces[i]);
     }
 
-    // Get critical boost
+    // Get enemy stats
     var crit_boost = document.getElementById("crit_boost").value;
-    crit_boost = getValidFloat(crit_boost)
-
-    // Get enemy resistance
+    crit_boost = getValidFloat(crit_boost);
     var enemy_res = document.getElementById("enemy_res_input").value;
     enemy_res = getValidInt(enemy_res);
 
@@ -65,6 +64,8 @@ function calc_damage() {
     var damage = document.getElementById("damage").value;
     var global_aura = document.getElementById("global_aura").value / 100 + 1;
     var personal_aura = document.getElementById("personal_aura").value / 100 + 1;
+    var enemy_aura = document.getElementById("enemy_aura").value;
+    enemy_aura = getValidInt(enemy_aura);
 
     // Calculate raw damage from wizard gear
     var base_damage = damage * school_boost_per + school_boost;
@@ -97,10 +98,26 @@ function calc_damage() {
     for(let i = 0; i < traps.length; i++) {
         base_damage *= 1 + traps[i] / 100;
     }
-
+    // Enemy Aura
+    if(enemy_aura < 0 && pierce > 0) {
+        var val = enemy_aura + pierce;
+        pierce = Math.max(0, pierce + enemy_aura);
+        if(val < 0) {
+            base_damage *= 1 + val / 100;
+        }
+    }else {
+        base_damage *= 1 + enemy_aura / 100;
+    }
+    
     // Remove any enemy resistance with left-over pierce (e.g., 10 Res & 20 pierce -> 1x damage)
-    enemy_res = Math.max(0, enemy_res - pierce);
-    base_damage *= 1 - enemy_res / 100;
+    // or boost damage with negative resistance
+    if(enemy_res > 0) {
+        enemy_res = Math.max(0, enemy_res - pierce);
+        base_damage *= 1 - enemy_res / 100;
+    }else if(enemy_res < 0) {
+        base_damage *= 1 - enemy_res / 100;
+    }
+    
 
     // Display non-crit and crit damage
     document.getElementById("base_damage").value = Math.floor(base_damage);
@@ -243,6 +260,23 @@ function rem_all(id) {
 
     // Re-calculate damage after removal
     calc_damage();
+}
+
+function reset() {
+    // Remove button lists
+    ids = ["blade_list", "debuff_list", "trap_list", "shield_list"];
+    for (var id of ids) {
+        rem_all(id);
+    }
+    
+    // Clear Enemy Stats
+    document.getElementById("crit_boost").value = '';
+    document.getElementById("enemy_res_input").value = '';
+
+    // Clear Auras
+    document.getElementById("global_aura").value = '';
+    document.getElementById("personal_aura").value = '';
+    document.getElementById("enemy_aura").value = '';
 }
 
 // Add key listeners to non-static input fields
