@@ -264,7 +264,7 @@ function rem_all(id) {
 
 function reset() {
     // Remove button lists
-    ids = ["blade_list", "debuff_list", "trap_list", "shield_list"];
+    var ids = ["blade_remove_all", "debuff_remove_all", "trap_remove_all", "shield_remove_all", "pierce_remove_all"];
     for (var id of ids) {
         rem_all(id);
     }
