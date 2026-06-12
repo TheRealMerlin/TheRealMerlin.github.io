@@ -14,6 +14,9 @@ var shield_btns = [];
 var pierces = [];
 var pierce_btns = [];
 
+// Initialize type of damage
+var reg = true;
+
 function getValidInt(name) {
     if(name == "") {
         return 0;
@@ -60,26 +63,39 @@ function calc_damage() {
     var enemy_res = document.getElementById("enemy_res_input").value;
     enemy_res = getValidInt(enemy_res);
 
-    // Get card damage and auras
-    var damage = document.getElementById("damage").value;
+    // Get card damage
+    var damage = 0;
+    if(reg) {
+        damage = document.getElementById("damage").value;
+    }else {
+        var enchant_damage = document.getElementById("enchant_damage").value;
+        enchant_damage = getValidInt(enchant_damage);
+        var pip_damage = document.getElementById("pip_damage").value;
+        pip_damage = getValidInt(pip_damage);
+        var pips = document.getElementById("pip_num").value;
+        pips = getValidInt(pips);
+        damage = pips * pip_damage + enchant_damage;
+    }
+    
+    // Get auras
     var global_aura = document.getElementById("global_aura").value / 100 + 1;
     var personal_aura = document.getElementById("personal_aura").value / 100 + 1;
     var enemy_aura = document.getElementById("enemy_aura").value;
     enemy_aura = getValidInt(enemy_aura);
 
     // Calculate raw damage from wizard gear
-    var base_damage = damage * school_boost_per + school_boost;
+    var base_damage = Math.trunc(damage * school_boost_per) + school_boost;
     // Personal Aura
-    base_damage *= personal_aura
+    base_damage = Math.trunc(base_damage * personal_aura)
     // Charms
     for(let i = 0; i < blades.length; i++) {
-        base_damage *= 1 + blades[i] / 100;
+        base_damage = Math.trunc(base_damage * (1 + blades[i] / 100));
     }
     for(let i = 0; i < debuffs.length; i++) {
-        base_damage *= 1 + debuffs[i] / 100;
+        base_damage = Math.trunc(base_damage * (1 + debuffs[i] / 100));
     }
     // Gobal Aura
-    base_damage *= global_aura
+    base_damage = Math.trunc(base_damage * global_aura)
     // Wards
     for(let i = 0; i < shields.length; i++) {
         // Remove shield percentage from total pierce
@@ -88,40 +104,40 @@ function calc_damage() {
             pierce = Math.max(0, pierce + parseInt(shields[i]));
             // If any shield remains
             if(val < 0) {
-                base_damage *= 1 + val / 100;
+                base_damage = Math.trunc(base_damage * (1 + val / 100));
             }
         // If there is no pierce
         }else {
-            base_damage *= 1 + shields[i] / 100;
+            base_damage = Math.trunc(base_damage * (1 + shields[i] / 100));
         }
     }
     for(let i = 0; i < traps.length; i++) {
-        base_damage *= 1 + traps[i] / 100;
+        base_damage = Math.trunc(base_damage * (1 + traps[i] / 100));
     }
     // Enemy Aura
     if(enemy_aura < 0 && pierce > 0) {
         var val = enemy_aura + pierce;
         pierce = Math.max(0, pierce + enemy_aura);
         if(val < 0) {
-            base_damage *= 1 + val / 100;
+            base_damage = Math.trunc(base_damage * (1 + val / 100));
         }
     }else {
-        base_damage *= 1 + enemy_aura / 100;
+        base_damage = Math.trunc(base_damage * (1 + enemy_aura / 100));
     }
     
     // Remove any enemy resistance with left-over pierce (e.g., 10 Res & 20 pierce -> 1x damage)
     // or boost damage with negative resistance
     if(enemy_res > 0) {
         enemy_res = Math.max(0, enemy_res - pierce);
-        base_damage *= 1 - enemy_res / 100;
+        base_damage = Math.trunc(base_damage * (1 - enemy_res / 100));
     }else if(enemy_res < 0) {
-        base_damage *= 1 - enemy_res / 100;
+        base_damage = Math.trunc(base_damage * (1 - enemy_res / 100));
     }
     
 
     // Display non-crit and crit damage
-    document.getElementById("base_damage").value = Math.floor(base_damage);
-    document.getElementById("crit_damage").value = Math.floor(base_damage * crit_boost);
+    document.getElementById("base_damage").value = base_damage;
+    document.getElementById("crit_damage").value = Math.trunc(base_damage * crit_boost);
 }
 
 function add_buff(id) {
@@ -279,6 +295,25 @@ function reset() {
     document.getElementById("enemy_aura").value = '';
 }
 
+function updateDamageModeView() {
+    document.querySelectorAll('.regular').forEach(el => {
+        el.style.display = reg ? '' : 'none';
+    });
+    document.querySelectorAll('.pip').forEach(el => {
+        el.style.display = reg ? 'none' : '';
+    });
+}
+
+function update_reg(id) {
+    if(id == "reg_btn") {
+        reg = true;
+    }else if(id == "pip_btn") {
+        reg = false;
+    }
+    updateDamageModeView();
+    calc_damage();
+}
+
 // Add key listeners to non-static input fields
 document.getElementById("charm_input").addEventListener("keypress", function(event) {
     if(event.key === "Enter") {
@@ -315,3 +350,6 @@ document.addEventListener("keydown", function(event) {
         calc_damage();
     }
 });
+
+// Initialize visible damage mode on load
+updateDamageModeView();

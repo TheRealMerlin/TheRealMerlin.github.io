@@ -75,6 +75,12 @@ button {
     margin: 1rem;
 }
 
+.pip,
+.regular {
+    display: grid;
+    gap: 0.75rem;
+}
+
 /* Horizontal row layout inside a container */
 .container-row {
     display: grid;

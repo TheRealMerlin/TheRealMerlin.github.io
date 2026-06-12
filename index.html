@@ -106,8 +106,28 @@
                 <div class="container">
                     <div class="title">Damage</div>
                     <div class="container-row">
-                        <div>Card Damage</div>
-                        <div><input id="damage" type="number" class="num_input" min="0"></div>
+                        <button id="reg_btn" onclick="update_reg(this.id)">Regular</button>
+                        <button id="pip_btn" onclick="update_reg(this.id)">Pip-Based</button>
+                    </div>
+                    <div class="regular">
+                        <div class="container-row">
+                            <div>Card Damage</div>
+                            <div><input id="damage" type="number" class="num_input" min="0"></div>
+                        </div>
+                    </div>
+                    <div class="pip">
+                        <div class="container-row">
+                            <div>Enchant Damage</div>
+                            <div><input id="enchant_damage" type="number" class="num_input" min="0"></div>
+                        </div>
+                        <div class="container-row">
+                            <div>Damage per Pip</div>
+                            <div><input id="pip_damage" type="number" class="num_input" min="0"></div>
+                        </div>
+                        <div class="container-row">
+                            <div># of Pips</div>
+                            <div><input id="pip_num" type="number" class="num_input" min="0"></div>
+                        </div>
                     </div>
                     <div class="container-row">
                         <div>Base Damage</div>
